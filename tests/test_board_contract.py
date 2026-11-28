@@ -185,12 +185,13 @@ class BoardContractTests(unittest.TestCase):
 
         for setting in (
             "network.lan.device='br-lan'",
-            "network.wan.device='eth0'",
-            "network.wan6.device='eth0'",
+            "network.wan.device='eth1'",
+            "network.wan6.device='eth1'",
         ):
             with self.subTest(setting=setting):
                 self.assertIn(f"uci -q set {setting}", baseline)
-        self.assertIn("ports=eth1", baseline)
+        self.assertIn("ports=eth0", baseline)
+        self.assertIn("modprobe r8152", baseline)
 
     def test_release_baseline_uses_current_supported_inputs(self):
         import json
