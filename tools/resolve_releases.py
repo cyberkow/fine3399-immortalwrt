@@ -109,7 +109,7 @@ def resolve(config: dict[str, Any], kernel_version: str | None = None) -> dict[s
                 [
                     r"luci-theme-argon-[^-]+-r\d+\.apk",
                     r"luci-app-argon-config-[^-]+-r\d+\.apk",
-                    r"luci-i18n-argon-config-zh-cn-[^-]+\.apk",
+                    r"luci-i18n-argon-config-zh-cn-[^-]+(?:-r\d+)?\.apk",
                 ],
             ),
         },
