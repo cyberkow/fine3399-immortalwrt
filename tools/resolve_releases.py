@@ -77,7 +77,7 @@ def latest_release_with_assets(repository: str, patterns: list[str]) -> tuple[di
 
 def resolve(config: dict[str, Any], kernel_version: str | None = None) -> dict[str, Any]:
     rolling = config["rolling"]
-    argon = github_json(f"repos/{rolling['argon_repository']}/releases/latest")
+    argon = github_json(f"repos/{rolling['argon_repository']}/releases/tags/v2.4.8")
     openclash = github_json(f"repos/{rolling['openclash_repository']}/releases/latest")
     nginx_ui, nginx_ui_assets = latest_release_with_assets(
         rolling["nginx_ui_repository"], [r"nginx-ui-linux-arm64-v8a\.tar\.gz"]
