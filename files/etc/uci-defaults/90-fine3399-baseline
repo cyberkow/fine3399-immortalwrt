@@ -8,8 +8,10 @@ set system.@system[0].timezone='CST-8'
 commit system
 EOF
 
-# Match the tested live port assignment: the onboard GMAC is PPPoE WAN and
-# the USB RTL8152 adapter is the LAN bridge port. Do not copy credentials.
+# Keep the onboard RTL8211F GMAC available for LAN management even when
+# the USB RTL8153 cannot enumerate. The r8152 driver handles RTL8153.
+modprobe r8152 2>/dev/null || logger -t fine3399 "Unable to load r8152"
+
 lan_bridge_section=
 for section in $(uci -q show network | sed -n "s/^network\.\([^.=]*\)=device$/\1/p"); do
 	if [ "$(uci -q get "network.${section}.name")" = 'br-lan' ]; then
@@ -23,10 +25,14 @@ if [ -z "$lan_bridge_section" ]; then
 	uci -q set "network.${lan_bridge_section}.type=bridge"
 fi
 uci -q delete "network.${lan_bridge_section}.ports" || true
-uci -q add_list "network.${lan_bridge_section}.ports=eth1"
+uci -q add_list "network.${lan_bridge_section}.ports=eth0"
 uci -q set network.lan.device='br-lan'
-uci -q set network.wan.device='eth0'
-uci -q set network.wan6.device='eth0'
+uci -q set network.wan=interface
+uci -q set network.wan.proto='dhcp'
+uci -q set network.wan.device='eth1'
+uci -q set network.wan6=interface
+uci -q set network.wan6.proto='dhcpv6'
+uci -q set network.wan6.device='eth1'
 uci -q commit network
 
 # The BCM43362 SDIO device is enumerated before the ImageBuilder rootfs
