@@ -18,13 +18,13 @@ CONFIG = {
 
 
 def fixture(path):
-    if path.endswith("theme/repo/releases/latest"):
+    if path.endswith("theme/repo/releases/tags/v2.4.8"):
         return {
-            "tag_name": "v2.4.6",
+            "tag_name": "v2.4.8",
             "assets": [
-                {"name": "luci-theme-argon-2.4.6-r1.apk", "browser_download_url": "https://example/theme", "digest": "sha256:a"},
-                {"name": "luci-app-argon-config-2.4.6-r1.apk", "browser_download_url": "https://example/config", "digest": "sha256:b"},
-                {"name": "luci-i18n-argon-config-zh-cn-26.1.abc.apk", "browser_download_url": "https://example/i18n", "digest": "sha256:c"},
+                {"name": "luci-theme-argon-2.4.8-r2.apk", "browser_download_url": "https://example/theme", "digest": "sha256:a"},
+                {"name": "luci-app-argon-config-2.4.8-r2.apk", "browser_download_url": "https://example/config", "digest": "sha256:b"},
+                {"name": "luci-i18n-argon-config-zh-cn-26.281.11209~9bafffa.apk", "browser_download_url": "https://example/i18n", "digest": "sha256:c"},
             ],
         }
     if path.endswith("clash/repo/releases/latest"):
@@ -75,7 +75,7 @@ class ResolveReleaseTests(unittest.TestCase):
         result = resolve(CONFIG)
 
         self.assertEqual("6.18.41.tar.gz", result["kernel"]["asset"]["name"])
-        self.assertEqual("v2.4.6", result["argon"]["tag"])
+        self.assertEqual("v2.4.8", result["argon"]["tag"])
         self.assertEqual("luci-app-openclash-0.47.156.apk", result["openclash"]["assets"][0]["name"])
         self.assertEqual(
             "nginx-ui-linux-arm64-v8a.tar.gz",
